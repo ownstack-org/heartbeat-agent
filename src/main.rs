@@ -388,3 +388,25 @@ fn ctrlc_handler(running: Arc<AtomicBool>) {
     })
     .expect("set ctrl-c handler");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_round2() {
+        assert_eq!(round2(1.234), 1.23);
+        assert_eq!(round2(1.235), 1.24);
+        assert_eq!(round2(0.0), 0.0);
+        assert_eq!(round2(10.999), 11.0);
+    }
+
+    #[test]
+    fn test_parse_docker_size() {
+        assert!((parse_docker_size("1.5GB") - 1.5).abs() < 1e-9);
+        assert!((parse_docker_size("500MB") - 500.0 / 1024.0).abs() < 1e-6);
+        assert!((parse_docker_size("2TB") - 2048.0).abs() < 1e-9);
+        assert!((parse_docker_size("100KB") - 100.0 / (1024.0 * 1024.0)).abs() < 1e-9);
+        assert!(parse_docker_size("invalid").abs() < 1e-9);
+    }
+}
