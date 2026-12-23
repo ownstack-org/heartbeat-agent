@@ -1,6 +1,6 @@
 # Heartbeat Agent
 
-Lightweight Rust binary that collects stack metrics (disk, docker, memory, load) and POSTs them to the Heartbeat API. Used by OwnStack to monitor provisioned stacks.
+Lightweight Rust binary that collects stack metrics (disk, docker, memory, load) and POSTs them to the Heartbeat API. Used by Ownstack to monitor provisioned stacks.
 
 **License:** MIT
 
@@ -66,7 +66,7 @@ HEARTBEAT_API_URL=x AGENT_TOKEN=x STACK_ID=1 timeout 2 ./target/release/heartbea
 |----------|----------|---------|-------------|
 | `HEARTBEAT_API_URL` | Yes | - | Base URL (e.g. `https://heartbeat.example.com`) |
 | `AGENT_TOKEN` | Yes | - | Agent token from Heartbeat stack |
-| `STACK_ID` | Yes | - | OwnStack stack ID (numeric) |
+| `STACK_ID` | Yes | - | Ownstack stack ID (numeric) |
 | `INTERVAL_SECS` | No | 60 | Collection interval in seconds |
 
 ## Metrics
@@ -92,9 +92,9 @@ STACK_ID=123 \
 ./heartbeat-agent
 ```
 
-## Installation (OwnStack)
+## Installation (Ownstack)
 
-OwnStack stacks use the one-liner install script:
+Ownstack stacks use the one-liner install script:
 
 ```bash
 curl -sSL https://heartbeat.ownstack.org/install.sh | \
